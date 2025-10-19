@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste API InformAção</title>
+</head>
+<body>
+    <h1>Teste da API InformAção</h1>
+    <button onclick="testAPI()">Testar API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testando...';
+            
+            try {
+                // Teste 1: Health Check
+                console.log('Testando health check...');
+                const healthResponse = await fetch('http://localhost:8000/health');
+                const healthData = await healthResponse.json();
+                console.log('Health check:', healthData);
+                
+                // Teste 2: Buscar ações
+                console.log('Testando busca de ações...');
+                const searchResponse = await fetch('http://localhost:8000/api/stocks/search?q=VALE');
+                const searchData = await searchResponse.json();
+                console.log('Busca de ações:', searchData);
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ API Funcionando!</h3>
+                    <p><strong>Health Check:</strong> ${JSON.stringify(healthData)}</p>
+                    <p><strong>Busca VALE:</strong> ${JSON.stringify(searchData)}</p>
+                `;
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                resultDiv.innerHTML = `
+                    <h3>❌ Erro na API</h3>
+                    <p><strong>Erro:</strong> ${error.message}</p>
+                    <p>Verifique se a API está rodando em http://localhost:8000</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+
